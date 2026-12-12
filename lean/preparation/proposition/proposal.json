@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 3$, can one construct a positive trace-preserving complex-linear map $\\Phi\\colon M_d(\\mathbb{C})\\to M_d(\\mathbb{C})$ satisfying",
+      "id": "dimension-and-map",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 3 ≤ d →\n    ∃ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positivity means $\\Phi(X)\\succeq 0$ for every positive semidefinite $X\\in M_d(\\mathbb{C})$.",
+      "id": "positivity",
+      "lean_fragment": "(∀ (X : Matrix (Fin d) (Fin d) ℂ), X.PosSemidef → (Φ X).PosSemidef) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Trace preservation means $\\operatorname{tr}(\\Phi(X))=\\operatorname{tr}(X)$ for every $X\\in M_d(\\mathbb{C})$, where $\\operatorname{tr}$ is the matrix trace.",
+      "id": "trace-preservation",
+      "lean_fragment": "(∀ (X : Matrix (Fin d) (Fin d) ℂ), Matrix.trace (Φ X) = Matrix.trace X) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spectrum $\\sigma(\\Phi)$ and the trace $\\operatorname{Tr}(\\Phi)$ are those of $\\Phi$ as a linear operator on the $d^2$-dimensional complex space $M_d(\\mathbb{C})$. The operator trace is real because a positive map preserves Hermitian matrices.",
+      "id": "superoperator-trace",
+      "lean_fragment": "      let superoperatorTrace := LinearMap.trace ℂ (Matrix (Fin d) (Fin d) ℂ) Φ\n      let leastRealPart := sInf (Complex.re '' {z : ℂ | z ∈ Φ.charpoly.roots})\n      (∀ (X : Matrix (Fin d) (Fin d) ℂ), X.PosSemidef → (Φ X).PosSemidef) ∧\n        (∀ (X : Matrix (Fin d) (Fin d) ℂ), Matrix.trace (Φ X) = Matrix.trace X) ∧\n        superoperatorTrace.im = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Tr}(\\Phi)>d\\min_{\\lambda\\in\\sigma(\\Phi)}\\operatorname{Re}(\\lambda)+d^2-d\n$$",
+      "id": "least-real-part",
+      "lean_fragment": "let leastRealPart := sInf (Complex.re '' {z : ℂ | z ∈ Φ.charpoly.roots})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Tr}(\\Phi)>d\\min_{\\lambda\\in\\sigma(\\Phi)}\\operatorname{Re}(\\lambda)+d^2-d\n$$\nand thereby violating the spectral trace bound of Theorem One?",
+      "id": "strict-violation",
+      "lean_fragment": "(d : ℝ) * leastRealPart + ((d : ℝ) ^ 2 - d) < superoperatorTrace.re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ba6e1818b6993b2c9813dbaac66e103229ecd98",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a positive trace-preserving complex-linear endomorphism in each eligible dimension whose superoperator trace strictly exceeds the stated bound. An upper bound for all such endomorphisms in one eligible dimension would disprove this assertion.",
+      "credit": "Frederik vom Ende, Dariusz Chruściński, Gen Kimura, and Paolo Muratore-Ginanneschi posed the question in the Outlook of their 2025 preprint. They proved the bound for two-positive trace-preserving maps and identified the transpose counterexample in dimension two. Their appendix checks the family of Takasaki and Tomiyama in higher dimensions.",
+      "motivation": "The paper bounds the superoperator trace of two-positive trace-preserving maps using the smallest real part of an eigenvalue. The authors ask whether ordinary positivity and trace preservation admit a violation in every dimension from three onward.",
+      "statement": "For every integer $d\\ge 3$, can one construct a positive trace-preserving complex-linear map $\\Phi\\colon M_d(\\mathbb{C})\\to M_d(\\mathbb{C})$ satisfying\n$$\n\\operatorname{Tr}(\\Phi)>d\\min_{\\lambda\\in\\sigma(\\Phi)}\\operatorname{Re}(\\lambda)+d^2-d\n$$\nand thereby violating the spectral trace bound of Theorem One?",
+      "title": "Counterexamples to the spectral trace bound for positive trace-preserving maps in dimensions three and higher"
+    },
+    "zh": {
+      "contribution": "形式化目标要求为每个适用维数给出一个正且保迹的复线性自映射，其超算子迹严格超过原上界。若能在某个适用维数证明所有这类映射都满足原上界，即可否证该命题。",
+      "credit": "Frederik vom Ende、Dariusz Chruściński、Gen Kimura 和 Paolo Muratore-Ginanneschi 在二〇二五年预印本的展望中提出此问。他们证明了二正保迹映射的上界，指出二维转置反例，并在附录中核查了 Takasaki 与 Tomiyama 的映射族。",
+      "motivation": "论文用最小特征值实部给出二正保迹映射的超算子迹上界。作者接着追问，从三开始的每个维数中，仅要求普通正性和保迹时能否出现超出该上界的映射。",
+      "statement": "对于每个整数 $d\\ge 3$，能否构造一个正且保迹的复线性映射 $\\Phi\\colon M_d(\\mathbb{C})\\to M_d(\\mathbb{C})$，使其满足\n$$\n\\operatorname{Tr}(\\Phi)>d\\min_{\\lambda\\in\\sigma(\\Phi)}\\operatorname{Re}(\\lambda)+d^2-d\n$$\n从而违反定理一的谱迹界？",
+      "title": "三维及更高维正保迹映射的谱迹界反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011542-BE8F-PositiveTracePreservingSpectralBoundCounterexamples",
+  "review_scope": {
+    "boundary_cases": "The dimension cutoff includes three and excludes the two-dimensional transpose example. Equality with the bound does not count as a violation.",
+    "correspondence": {
+      "conclusion": "The same witness must have real superoperator trace strictly greater than the size times its least spectral real part plus the square of the size minus the size.",
+      "correspondence": "The witness quantifiers retain the Outlook question throughout the stated dimension range. The real-part infimum and reality conjunct implement the real spectral inequality in Equation Three.",
+      "definitions": "The target uses complex square matrices, complex-linear endomorphisms, the matrix positive semidefinite predicate, matrix and operator traces, and complex characteristic polynomial roots.",
+      "hypotheses": "For each dimension at least three the witness must take every positive semidefinite input to a positive semidefinite output and preserve the matrix trace of every input.",
+      "reviewer": "site-review-Nzhu87zvtWZwXpbl5Qp7cv0hx0pR31q0GsbJ4a9is7U",
+      "scope": "The original authors pose the higher-dimensional examples independently of the conditional two-positive trace bound and the numerical sampling question.",
+      "source_statement": "Section Three, Outlook, asks for examples violating the bound in Equation Three above dimension two, with Remark One giving background on the dimension cutoff."
+    },
+    "dependencies": "Source definitions and Equation Two fix the traces. Finite complex characteristic polynomials and Hermitian preservation justify the minimum and the real comparison.",
+    "domains": "Each dimension is a natural number at least three. The input and output are the full spaces of complex matrices with that many rows and columns.",
+    "nonvacuity": "The dimension range and the positive trace-preserving class are nonempty. The identity belongs to the class and attains equality in each dimension.",
+    "preparer": "site-publication-2ba6e1818b6993b2c9813dbaac66e103229ecd98",
+    "reviewer": "site-review-Nzhu87zvtWZwXpbl5Qp7cv0hx0pR31q0GsbJ4a9is7U",
+    "source_sha256": "1eadd89cb1082aa0103cf8d0db99464bfac9fd390b73155d7dc70cd68873e74d",
+    "target_digest": "4042bd2ff301ec065ac053705adbe619f39dbed52e2d66a6dbc8fa6c9962b2e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende",
+      "Dariusz Chruściński",
+      "Gen Kimura",
+      "Paolo Muratore-Ginanneschi"
+    ],
+    "locator": "Section Three, Outlook, final paragraph beginning Finally, on page eleven.",
+    "path": "README.md",
+    "prior_credit": "Vom Ende, Chruściński, Kimura, and Muratore-Ginanneschi proved the trace bound for two-positive trace-preserving maps in Theorem One. In Remark One, their transpose example violates the bound in dimension two. Appendix A shows that the Takasaki and Tomiyama family in Example One satisfies the bound in all dimensions at least three.",
+    "revision": "2ba6e1818b6993b2c9813dbaac66e103229ecd98",
+    "sha256": "1eadd89cb1082aa0103cf8d0db99464bfac9fd390b73155d7dc70cd68873e74d"
+  },
+  "source_digest": "1eadd89cb1082aa0103cf8d0db99464bfac9fd390b73155d7dc70cd68873e74d",
+  "sources": {
+    "README.md": {
+      "sha256": "1eadd89cb1082aa0103cf8d0db99464bfac9fd390b73155d7dc70cd68873e74d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 3 ≤ d →\n    ∃ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ,\n      let superoperatorTrace := LinearMap.trace ℂ (Matrix (Fin d) (Fin d) ℂ) Φ\n      let leastRealPart := sInf (Complex.re '' {z : ℂ | z ∈ Φ.charpoly.roots})\n      (∀ (X : Matrix (Fin d) (Fin d) ℂ), X.PosSemidef → (Φ X).PosSemidef) ∧\n        (∀ (X : Matrix (Fin d) (Fin d) ℂ), Matrix.trace (Φ X) = Matrix.trace X) ∧\n        superoperatorTrace.im = 0 ∧\n        (d : ℝ) * leastRealPart + ((d : ℝ) ^ 2 - d) < superoperatorTrace.re\n",
+    "state": "preparing",
+    "target_digest": "4042bd2ff301ec065ac053705adbe619f39dbed52e2d66a6dbc8fa6c9962b2e8"
+  },
+  "target_id": "proposition"
+}

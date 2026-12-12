@@ -24,6 +24,30 @@
           "value": "本题研究在从三开始的每个维数中，正性与保迹是否允许出现超出二正保迹映射谱迹界的谱。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimension cutoff includes three and excludes the two-dimensional transpose example. Equality with the bound does not count as a violation.",
+        "correspondence": {
+          "conclusion": "The same witness must have real superoperator trace strictly greater than the size times its least spectral real part plus the square of the size minus the size.",
+          "correspondence": "The witness quantifiers retain the Outlook question throughout the stated dimension range. The real-part infimum and reality conjunct implement the real spectral inequality in Equation Three.",
+          "definitions": "The target uses complex square matrices, complex-linear endomorphisms, the matrix positive semidefinite predicate, matrix and operator traces, and complex characteristic polynomial roots.",
+          "hypotheses": "For each dimension at least three the witness must take every positive semidefinite input to a positive semidefinite output and preserve the matrix trace of every input.",
+          "reviewer": "site-review-Nzhu87zvtWZwXpbl5Qp7cv0hx0pR31q0GsbJ4a9is7U",
+          "scope": "The original authors pose the higher-dimensional examples independently of the conditional two-positive trace bound and the numerical sampling question.",
+          "source_statement": "Section Three, Outlook, asks for examples violating the bound in Equation Three above dimension two, with Remark One giving background on the dimension cutoff."
+        },
+        "dependencies": "Source definitions and Equation Two fix the traces. Finite complex characteristic polynomials and Hermitian preservation justify the minimum and the real comparison.",
+        "domains": "Each dimension is a natural number at least three. The input and output are the full spaces of complex matrices with that many rows and columns.",
+        "evidence": {
+          "audit_sha256": "f34b21a7770948a749f8b781da54d778d22753ec6c0f7382c6cd729495cea1b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3347b39e9313978b9d0565408171049c56ab8badecd77706e0b8c32849c2f049"
+        },
+        "nonvacuity": "The dimension range and the positive trace-preserving class are nonempty. The identity belongs to the class and attains equality in each dimension.",
+        "preparer": "site-publication-2ba6e1818b6993b2c9813dbaac66e103229ecd98",
+        "reviewer": "site-review-Nzhu87zvtWZwXpbl5Qp7cv0hx0pR31q0GsbJ4a9is7U",
+        "source_sha256": "1eadd89cb1082aa0103cf8d0db99464bfac9fd390b73155d7dc70cd68873e74d",
+        "target_digest": "4042bd2ff301ec065ac053705adbe619f39dbed52e2d66a6dbc8fa6c9962b2e8"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende",
@@ -37,7 +61,7 @@
         "revision": "2ba6e1818b6993b2c9813dbaac66e103229ecd98",
         "sha256": "1eadd89cb1082aa0103cf8d0db99464bfac9fd390b73155d7dc70cd68873e74d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4042bd2ff301ec065ac053705adbe619f39dbed52e2d66a6dbc8fa6c9962b2e8"
     }
   }
