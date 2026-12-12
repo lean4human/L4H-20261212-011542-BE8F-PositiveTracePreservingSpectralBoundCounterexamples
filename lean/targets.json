@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-011542-BE8F-PositiveTracePreservingSpectralBoundCounterexamples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 3$, can one construct a positive trace-preserving complex-linear map $\\Phi\\colon M_d(\\mathbb{C})\\to M_d(\\mathbb{C})$ satisfying\n$$\n\\operatorname{Tr}(\\Phi)>d\\min_{\\lambda\\in\\sigma(\\Phi)}\\operatorname{Re}(\\lambda)+d^2-d\n$$\nand thereby violating the spectral trace bound of Theorem One?",
+          "title": "Counterexamples to the spectral trace bound for positive trace-preserving maps in dimensions three and higher",
+          "value": "The question tests whether ordinary positivity and trace preservation allow spectra beyond the trace bound for two-positive trace-preserving maps in every dimension from three onward."
+        },
+        "zh": {
+          "statement": "对于每个整数 $d\\ge 3$，能否构造一个正且保迹的复线性映射 $\\Phi\\colon M_d(\\mathbb{C})\\to M_d(\\mathbb{C})$，使其满足\n$$\n\\operatorname{Tr}(\\Phi)>d\\min_{\\lambda\\in\\sigma(\\Phi)}\\operatorname{Re}(\\lambda)+d^2-d\n$$\n从而违反定理一的谱迹界？",
+          "title": "三维及更高维正保迹映射的谱迹界反例",
+          "value": "本题研究在从三开始的每个维数中，正性与保迹是否允许出现超出二正保迹映射谱迹界的谱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende",
+          "Dariusz Chruściński",
+          "Gen Kimura",
+          "Paolo Muratore-Ginanneschi"
+        ],
+        "locator": "Section Three, Outlook, final paragraph beginning Finally, on page eleven.",
+        "path": "README.md",
+        "prior_credit": "Vom Ende, Chruściński, Kimura, and Muratore-Ginanneschi proved the trace bound for two-positive trace-preserving maps in Theorem One. In Remark One, their transpose example violates the bound in dimension two. Appendix A shows that the Takasaki and Tomiyama family in Example One satisfies the bound in all dimensions at least three.",
+        "revision": "2ba6e1818b6993b2c9813dbaac66e103229ecd98",
+        "sha256": "1eadd89cb1082aa0103cf8d0db99464bfac9fd390b73155d7dc70cd68873e74d"
+      },
+      "state": "preparing",
+      "target_digest": "4042bd2ff301ec065ac053705adbe619f39dbed52e2d66a6dbc8fa6c9962b2e8"
+    }
+  }
 }
