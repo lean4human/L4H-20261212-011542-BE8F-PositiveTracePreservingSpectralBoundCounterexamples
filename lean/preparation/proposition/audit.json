@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three is included. Remark One reports a transpose counterexample in dimension two, which lies outside both the question and the target.",
+      "clause": "dimension-and-map",
+      "conclusion": "The chosen map is an endomorphism of the entire matrix space and must meet positivity, trace preservation and strict violation together.",
+      "definitions": "Matrices on two copies of Fin of size d over the complex numbers represent the full square matrix algebra. The arrow requires complex linearity.",
+      "dependencies": "The matrix-unit basis indexes a square matrix by its row and column, giving complex dimension equal to the square of the matrix size.",
+      "hypotheses": "The natural number is assumed at least three before a witness is sought. These natural numbers are exactly the integers in the range of the question.",
+      "nonvacuity": "The dimension range begins at three and is unbounded. The identity is a positive trace-preserving endomorphism in every eligible dimension.",
+      "quantifiers": "Every dimension at least three has its own existentially quantified map. The witness may depend on the dimension.",
+      "scope_and_credit": "The four authors pose this counterexample question in the final paragraph of Section Three and refer back to Remark One, part two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes the zero matrix and matrices of deficient rank. There is no requirement of positive definiteness at the input or output.",
+      "clause": "positivity",
+      "conclusion": "The output of the same witness is positive semidefinite for each positive semidefinite input, as required by the definition on page three.",
+      "definitions": "The matrix positive semidefinite predicate expresses the source condition that the complex quadratic form is nonnegative. It entails Hermitian symmetry.",
+      "dependencies": "The target uses the Mathlib matrix positive semidefinite predicate on complex square matrices. The comparison agrees with the quadratic form definition.",
+      "hypotheses": "The implication assumes positive semidefiniteness of each input. The witness is complex linear and has ordinary positivity as its required positivity condition.",
+      "nonvacuity": "Nonzero positive semidefinite matrices exist in every eligible dimension, with the identity matrix providing an example.",
+      "quantifiers": "After choosing a map, every positive semidefinite matrix of the specified size is tested, including singular inputs.",
+      "scope_and_credit": "The paper distinguishes ordinary positivity from two-positivity in Section Two. The numerical suggestion about decomposable maps is contextual evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace preservation applies to off-diagonal matrix units and general complex inputs as well as to the identity and to positive semidefinite matrices.",
+      "clause": "trace-preservation",
+      "conclusion": "Equality of the output and input matrix traces is exactly the trace-preserving condition given on page four.",
+      "definitions": "Matrix trace is the complex sum of diagonal entries of an input or output matrix. The equation compares traces of matrices of the same size.",
+      "dependencies": "The definition uses Mathlib matrix trace and ordinary equality of complex numbers. It does not require a normalization or an inner-product convention.",
+      "hypotheses": "The same complex-linear witness is required to preserve trace for each input, independently of the positive semidefinite premise in the previous conjunct.",
+      "nonvacuity": "The identity endomorphism preserves trace on the entire domain and is positive, so these two witness requirements can hold simultaneously.",
+      "quantifiers": "The universal quantifier ranges over all input matrices of the chosen size, including matrices that are neither positive semidefinite nor Hermitian.",
+      "scope_and_credit": "Trace preservation belongs to the source question in the Outlook. The separate conditional two-positivity question asks about removing trace preservation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reality assertion allows nonreal eigenvalues of the superoperator. The comparison uses its real trace and places no condition on the imaginary part of each eigenvalue.",
+      "clause": "superoperator-trace",
+      "conclusion": "The Hermitian real vector space complexifies to the full matrix space. A real basis of Hermitian matrices gives the operator a real matrix representation, so its trace has zero imaginary part.",
+      "definitions": "Linear map trace is the basis-invariant trace of the superoperator on the complex matrix space. It equals the sum of diagonal coefficients in the matrix-unit basis of Equation Two.",
+      "dependencies": "This identification uses finite dimensional trace, the Hermitian decomposition of every complex matrix, and the basis independence of the trace.",
+      "hypotheses": "Positivity preserves Hermitian matrices because every Hermitian matrix is a difference of positive semidefinite matrices. Complex linearity extends the restriction on Hermitian matrices.",
+      "nonvacuity": "For the identity endomorphism the superoperator trace is the dimension of the matrix space, giving a direct example of a real operator trace.",
+      "quantifiers": "The operator trace and its reality are asserted for each chosen positive complex-linear endomorphism on the full square matrix space.",
+      "scope_and_credit": "Section Two distinguishes matrix trace from superoperator trace by their arguments and explicitly notes reality for Hermitian-preserving maps in Remark One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues and different eigenvalues with the same real part do not change the minimum. The dimension restriction excludes a zero-dimensional space.",
+      "clause": "least-real-part",
+      "conclusion": "The real-part image is finite and nonempty, so its infimum is attained and equals the minimum appearing in Equation Three.",
+      "definitions": "The roots of the complex characteristic polynomial are the spectrum. Taking their images under the real-part map produces exactly the set used for the minimum.",
+      "dependencies": "The argument uses the characteristic polynomial description of complex eigenvalues, algebraic closure of the complex numbers and the minimum of a finite nonempty real set.",
+      "hypotheses": "The map acts on a finite-dimensional complex space of positive dimension, so its characteristic polynomial has positive degree and splits over the complex numbers.",
+      "nonvacuity": "Every candidate map has a nonempty spectrum under the dimension restriction. For the identity map the set of real parts consists of one.",
+      "quantifiers": "The spectral minimum for each candidate map ranges over the real parts of all its complex eigenvalues, including any nonreal eigenvalues.",
+      "scope_and_credit": "The spectrum and real-part notation come from Section Two. The Outlook explicitly invokes the same spectral expression from Equation Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality satisfies the original weak upper bound, so equality is excluded from the set of witnesses. Dimension three is the first dimension tested.",
+      "clause": "strict-violation",
+      "conclusion": "Equation Three bounds the superoperator trace above by the spectral expression. Its strict violation places the entire expression below the real superoperator trace.",
+      "definitions": "The bound is the matrix size times the least spectral real part, plus the square of the matrix size minus that same size. The Lean arithmetic uses real numbers.",
+      "dependencies": "This clause relies on the reality of the operator trace and the finite nonempty spectral minimum. It invokes no theorem claiming counterexamples exist.",
+      "hypotheses": "The witness is positive and trace-preserving. Its superoperator trace is real, so comparing the real part implements the same inequality as the source.",
+      "nonvacuity": "The identity attains equality at every eligible dimension, illustrating that the admissible class is nonempty and that strict violation is a substantive requirement.",
+      "quantifiers": "For every permitted dimension there must be a single map meeting both mapping conditions whose operator trace strictly exceeds the stated bound.",
+      "scope_and_credit": "The target records the proposed examples in the Outlook. Equation Ten asks for an upper bound under conditional two-positivity and has a separate formal answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3347b39e9313978b9d0565408171049c56ab8badecd77706e0b8c32849c2f049",
+  "repository": "lean4human/L4H-20261212-011542-BE8F-PositiveTracePreservingSpectralBoundCounterexamples",
+  "reviewer_operation": "site-review-Nzhu87zvtWZwXpbl5Qp7cv0hx0pR31q0GsbJ4a9is7U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Outlook of the first arXiv version explicitly requests positive trace-preserving examples violating Equation Three from dimension three onward. The dimension and map clause records the range and a witness in each dimension. The positivity and trace preservation clauses cover both universal input conditions. The operator trace and spectral clauses identify the trace in Equation Two, explain its reality, and recover the attained minimum of spectral real parts. The last clause checks the strict reversal of the upper bound, with the two-dimensional transpose outside the range. The numerical discussion of decomposability concerns possible witnesses and the separate sampling question, so ordinary positivity is the formal requirement.",
+  "source_digest": "1eadd89cb1082aa0103cf8d0db99464bfac9fd390b73155d7dc70cd68873e74d",
+  "target_id": "proposition"
+}
